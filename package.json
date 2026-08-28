@@ -1,0 +1,51 @@
+{
+  "name": "yandex-messenger-desktop",
+  "version": "1.0.0",
+  "description": "Desktop wrapper for Yandex Messenger",
+  "main": "src/main.js",
+  "author": {
+    "name": "Dmitriy Timoshenko",
+    "email": "d.timoshenko@skyeng.ru"
+  },
+  "license": "MIT",
+  "homepage": "https://messenger.360.yandex.ru/",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "dev:log": "ELECTRON_ENABLE_LOGGING=1 electron . 2>&1 | tee /tmp/yandex-messenger-console.log",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ru.yandex.messenger.desktop",
+    "productName": "Yandex Messenger",
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network;InstantMessaging"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.social-networking"
+    }
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}
